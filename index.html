@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Tracker - Final Version</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f1f5f9; }
+        .card { background: white; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .tooltip { position: relative; display: inline-block; cursor: pointer; margin-left: 4px; color: #2563eb; font-weight: bold; }
+        .tooltip .tooltiptext {
+            visibility: hidden; width: 260px; background-color: #1e293b; color: #fff;
+            text-align: left; border-radius: 10px; padding: 12px; position: absolute;
+            z-index: 10; bottom: 130%; left: 50%; margin-left: -130px; opacity: 0;
+            transition: opacity 0.3s; font-size: 13px; font-weight: normal; line-height: 1.5;
+        }
+        .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+        .tooltip .tooltiptext::after {
+            content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px;
+            border-width: 5px; border-style: solid; border-color: #1e293b transparent transparent transparent;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-2xl mx-auto card p-6 md:p-10">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-slate-800">🏥 My Health Summary</h1>
+            <p class="text-slate-500 mt-2 text-sm">กรอกผลตรวจสุขภาพของคุณ (แตะที่ ⓘ เพื่อดูเกณฑ์มาตรฐาน)</p>
+        </div>
+
+        <div class="space-y-8">
+            <section>
+                <h2 class="text-sm font-bold text-blue-500 uppercase tracking-widest border-b pb-2 mb-4">กลุ่มน้ำตาลและความดัน</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700">Sugar (Glucose)
+                            <span class="tooltip">ⓘ<span class="tooltiptext"><b>Glucose:</b> ค่าน้ำตาลในเลือด ณ วันที่ตรวจ (ตรวจหลังอดอาหาร)<br><b>เกณฑ์ปกติ:</b> 70-100 mg/dL</span></span>
+                        </label>
+                        <input type="number" id="sugar_gl" class="mt-1 w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-blue-400 outline-none" placeholder="mg/dL">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700">Sugar (FBS)
+                            <span class="tooltip">ⓘ<span class="tooltiptext"><b>Sugar (FBS):</b> ค่าน้ำตาลสะสม (HbA1c) บอกค่าน้ำตาลเฉลี่ยย้อนหลัง 3 เดือน<br><b>เกณฑ์ปกติ:</b> น้อยกว่า 5.7%</span></span>
+                        </label>
+                        <input type="number" id="sugar_fbs" step="0.1" class="mt-1 w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-blue-400 outline-none" placeholder="%">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700">ความดัน (ตัวบน)
+                            <span class="tooltip">ⓘ<span class="tooltiptext"><b>Systolic:</b> แรงดันขณะหัวใจบีบตัว เป็นตัววัดสำคัญของโรคความดัน<br><b>เกณฑ์ปกติ:</b> ไม่เกิน 130 mmHg</span></span>
+                        </label>
+                        <input type="number" id="bp_top" class="mt-1 w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-blue-400 outline-none" placeholder="mmHg">
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-sm font-bold text-blue-500 uppercase tracking-widest border-b pb-2 mb-4">กลุ่มไขมัน (Lipids)</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700">Cholesterol
+                            <span class="tooltip">ⓘ<span class="tooltiptext"><b>ไขมันรวม:</b> ค่ายิ่งสูงยิ่งเสี่ยงหลอดเลือดตีบ<br><b>เกณฑ์:</b> < 200 mg/dL</span></span>
+                        </label>
+                        <input type="number" id="chol" class="mt-1 w-full border border-slate-200 rounded-lg p-2 outline-none focus:border-blue-400" placeholder="รวม">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700">Triglyceride
+                            <span class="tooltip">ⓘ<span class="tooltiptext"><b>ไตรกลีเซอไรด์:</b> ไขมันจากแป้งและน้ำตาล<br><b>เกณฑ์:</b> < 150 mg/dL</span></span>
+                        </label>
+                        <input type="number" id="tri" class="mt-1 w-full border border-slate-200 rounded-lg p-2 outline-none focus:border-blue-400" placeholder="TG">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700">LDL (เลว)
+                            <span class="tooltip">ⓘ<span class="tooltiptext"><b>LDL:</b> ไขมัน "ผู้ร้าย" ที่พอกตามผนังหลอดเลือด<br><b>เกณฑ์:</b> < 130 mg/dL</span></span>
+                        </label>
+                        <input type="number" id="ldl" class="mt-1 w-full border border-slate-200 rounded-lg p-2 outline-none focus:border-blue-400" placeholder="LDL">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700">HDL (ดี)
+                            <span class="tooltip">ⓘ<span class="tooltiptext"><b>HDL:</b> ไขมัน "พระเอก" ช่วยกำจัดไขมันเลว<br><b>เกณฑ์:</b> > 40 mg/dL</span></span>
+                        </label>
+                        <input type="number" id="hdl" class="mt-1 w-full border border-slate-200 rounded-lg p-2 outline-none focus:border-blue-400" placeholder="HDL">
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-sm font-bold text-blue-500 uppercase tracking-widest border-b pb-2 mb-4">สุขภาพตับและไต</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700">Creatinine
+                            <span class="tooltip">ⓘ<span class="tooltiptext"><b>ค่าไต:</b> ของเสียที่ต้องขับออก ถ้าสูงแปลว่าไตเริ่มกรองไม่ดี<br><b>เกณฑ์:</b> 0.5 - 1.2 mg/dL</span></span>
+                        </label>
+                        <input type="number" id="cre" step="0.01" class="mt-1 w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-blue-400 outline-none" placeholder="ค่าไต">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700">ALT (SGPT)
+                            <span class="tooltip">ⓘ<span class="tooltiptext"><b>ค่าตับ:</b> ดูการอักเสบของเซลล์ตับ<br><b>เกณฑ์:</b> < 40 U/L</span></span>
+                        </label>
+                        <input type="number" id="alt" class="mt-1 w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-blue-400 outline-none" placeholder="ค่าตับ">
+                    </div>
+                </div>
+            </section>
+
+            <div class="flex flex-col md:flex-row gap-4 pt-6">
+                <button onclick="evaluateHealth()" class="flex-1 bg-blue-600 text-white font-bold py-4 rounded-2xl hover:bg-blue-700 transition shadow-lg shadow-blue-100 active:scale-95">
+                    🚀 วิเคราะห์ผลสุขภาพ
+                </button>
+                <button onclick="clearAll()" class="px-8 bg-slate-200 text-slate-600 font-bold py-4 rounded-2xl hover:bg-slate-300 transition active:scale-95">
+                    ล้างค่าทั้งหมด
+                </button>
+            </div>
+
+            <div id="resultBox" class="hidden transition-all duration-500">
+                <div id="resultCard" class="p-6 rounded-2xl border-l-[10px] shadow-sm">
+                    <h3 class="font-bold text-xl mb-3" id="resultTitle"></h3>
+                    <div id="resultContent" class="space-y-2 text-sm leading-relaxed"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function evaluateHealth() {
+            const getV = (id) => parseFloat(document.getElementById(id).value);
+            
+            let alerts = [];
+            const s_gl = getV('sugar_gl');
+            const s_fbs = getV('sugar_fbs');
+            const bp = getV('bp_top');
+            const ch = getV('chol');
+            const tr = getV('tri');
+            const ld = getV('ldl');
+            const hd = getV('hdl');
+            const cr = getV('cre');
+            const al = getV('alt');
+
+            if (s_gl >= 100) alerts.push("🍯 <b>Sugar (Glucose):</b> เริ่มสูงเกิน 100 ระวังการกินหวาน");
+            if (s_fbs >= 5.7) alerts.push("📈 <b>Sugar (FBS):</b> น้ำตาลสะสมสูงเกิน 5.7% เสี่ยงเบาหวาน");
+            if (bp >= 135) alerts.push("💓 <b>ความดัน (ตัวบน):</b> สูงเกิน 130 mmHg ควรเฝ้าระวัง");
+            if (ch >= 200) alerts.push("🍔 <b>Cholesterol:</b> สูงเกิน 200 ควรลดของมัน");
+            if (tr >= 150) alerts.push("🍚 <b>Triglyceride:</b> สูงเกิน 150 มักเกิดจากแป้งและน้ำตาล");
+            if (ld >= 130) alerts.push("🚫 <b>LDL:</b> ไขมันเลวสูง ระวังหลอดเลือดอุดตัน");
+            if (hd < 40 && hd > 0) alerts.push("🏃 <b>HDL:</b> ไขมันดีต่ำไปหน่อย ลองออกกำลังกายเพิ่ม");
+            if (cr > 1.2) alerts.push("💧 <b>Creatinine:</b> สูงกว่าปกติ ควรเช็คประสิทธิภาพไตและดื่มน้ำให้พอ");
+            if (al >= 40) alerts.push("🧪 <b>ALT (ค่าตับ):</b> มีสัญญาณการอักเสบของตับ");
+
+            const resBox = document.getElementById('resultBox');
+            const resCard = document.getElementById('resultCard');
+            const resTitle = document.getElementById('resultTitle');
+            const resCont = document.getElementById('resultContent');
+
+            resBox.classList.remove('hidden');
+
+            if (alerts.length === 0) {
+                resCard.className = "p-6 rounded-2xl border-l-[10px] shadow-sm border-green-500 bg-green-50 text-green-900";
+                resTitle.innerText = "✨ สุขภาพยอดเยี่ยม!";
+                resCont.innerHTML = "ค่าเลือดและความดันของคุณอยู่ในเกณฑ์ปกติทั้งหมดครับ";
+            } else {
+                resCard.className = "p-6 rounded-2xl border-l-[10px] shadow-sm border-orange-500 bg-orange-50 text-orange-900";
+                resTitle.innerText = "⚠️ ข้อแนะนำเบื้องต้น:";
+                resCont.innerHTML = "<ul class='list-disc pl-5 space-y-1'>" + alerts.map(a => `<li>${a}</li>`).join('') + "</ul>";
+            }
+        }
+
+        function clearAll() {
+            document.querySelectorAll('input').forEach(i => i.value = '');
+            document.getElementById('resultBox').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
